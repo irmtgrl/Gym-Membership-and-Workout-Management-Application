@@ -5,6 +5,7 @@ namespace App\Repository;
 use App\Entity\Booking;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
+use App\Entity\WorkoutClass;
 
 /**
  * @extends ServiceEntityRepository<Booking>
@@ -16,28 +17,42 @@ class BookingRepository extends ServiceEntityRepository
         parent::__construct($registry, Booking::class);
     }
 
-//    /**
-//     * @return Booking[] Returns an array of Booking objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('b')
-//            ->andWhere('b.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('b.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    public function countBookingsForWorkout(
+        WorkoutClass $workout
+    ): int
+    {
+        return (int) $this->createQueryBuilder('b')
+            ->select('COUNT(b.id)')
+            ->where('b.workout = :workout')
+            ->setParameter('workout', $workout)
+            ->orderBy('COUNT(b.id)', 'DESC')
+            ->getQuery()
+            ->getResult();
+    }
 
-//    public function findOneBySomeField($value): ?Booking
-//    {
-//        return $this->createQueryBuilder('b')
-//            ->andWhere('b.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+    public function findFullyBookedClasses(
+        WorkoutClass $workout
+    ): array
+    {
+        return $this->createQueryBuilder('w')
+            ->join('w.bookings', 'b')
+            ->groupBy('w.id')
+            ->having('COUNT(b.id) >= w.capacity')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findBookingsOfTrainee(
+        Trainee $trainee
+    ): array
+    {
+        return $this->createQueryBuiler('b')
+            ->join('b.workoutClasses', 'w')
+            ->addSelect('w')
+            ->where('b.trainee = :trainee')
+            ->setParameter('trainee', $trainee)
+            ->orderBy('w.scheduledAt', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }

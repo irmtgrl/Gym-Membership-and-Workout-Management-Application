@@ -16,28 +16,35 @@ class WorkoutClassRepository extends ServiceEntityRepository
         parent::__construct($registry, WorkoutClass::class);
     }
 
-//    /**
-//     * @return WorkoutClass[] Returns an array of WorkoutClass objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('w')
-//            ->andWhere('w.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('w.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
+    public function findUpcomingClasses(): array
+    {
+        return $this->createQueryBuilder('w')
+            ->join('w.trainer', 't')
+            ->addSelect('t')
+            ->where('w.scheduledAt > :now')
+            ->setParameter('now', new \DateTime())
+            ->orderBy('w.scheduledAt', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 
-//    public function findOneBySomeField($value): ?WorkoutClass
-//    {
-//        return $this->createQueryBuilder('w')
-//            ->andWhere('w.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
+    public function searchWorkout(string $term): array
+    {
+        return $this->createQueryBuilder('w')
+            ->where('LOWER w.title LIKE LOWER :term')
+            ->setParameter('term', '%' . $term . '%')
+            ->orderBy('w.scheduledAt', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findWorkoutByTrainer(Trainer $trainer): array
+    {
+        return $this->createQueryBuilder('w')
+            ->where('w.trainer = :trainer')
+            ->setParameter('trainer', $trainer)
+            ->orderBy('w.scheduledAt', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
 }
