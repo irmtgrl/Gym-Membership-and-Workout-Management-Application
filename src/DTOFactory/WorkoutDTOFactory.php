@@ -3,6 +3,7 @@
 namespace App\DTOFactory;
 
 use App\Entity\WorkoutClass;
+use App\DTO\WorkoutDTO;
 
 class WorkoutDTOFactory
 {
@@ -11,7 +12,7 @@ class WorkoutDTOFactory
     ): WorkoutDTO
     {
         $availableSpots = 
-            $workout->getCapacity() - $workout->getBookings();
+            $workout->getCapacity() - count($workout->getBookings());
         
         $workoutDTO = new WorkoutDTO(
             id: $workout->getId(),

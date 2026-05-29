@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gym Membership{% endblock %}
+
+{% block body %}
+    {% for workout in workouts %}
+    <p>{{ workout.title }}</p>
+    {% endfor %}
+{% endblock %}

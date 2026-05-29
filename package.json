@@ -1,0 +1,33 @@
+{
+  "name": "gym-manager",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/irmtgrl/Gym-Membership-and-Workout-Management-Application.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/irmtgrl/Gym-Membership-and-Workout-Management-Application/issues"
+  },
+  "homepage": "https://github.com/irmtgrl/Gym-Membership-and-Workout-Management-Application#readme",
+  "devDependencies": {
+    "vite": "^8.0.14"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "tailwindcss": "^4.3.0",
+    "vite-plugin-symfony": "^8.2.4"
+  }
+}

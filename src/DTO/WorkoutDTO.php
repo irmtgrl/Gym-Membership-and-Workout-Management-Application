@@ -10,7 +10,7 @@ class WorkoutDTO
         public string $description,
         public int $duration,
         public int $capacity,
-        public ?\DateTime $scheduledAt,
+        public ?string $scheduledAt,
         public string $trainer,
         public int $avalableSpots
     ){
